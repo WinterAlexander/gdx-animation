@@ -69,24 +69,44 @@ public class Curve {
 			case LINEAR:
 				return Interpolator.linear(a, b, value);
 			case QUADRATIC:
-				return Interpolator.quadratic(a, Interpolator.linear(a, b, constraints.c1), b, value);
+				return Interpolator.quadratic(a,
+						Interpolator.linear(a, b, constraints.c1),
+						b,
+						value);
 			case CUBIC:
-				return Interpolator.cubic(a, Interpolator.linear(a, b, constraints.c1), Interpolator.linear(a, b, constraints.c2), b,
+				return Interpolator.cubic(a,
+						Interpolator.linear(a, b, constraints.c1),
+						Interpolator.linear(a, b, constraints.c2),
+						b,
 						value);
 			case QUARTIC:
-				return Interpolator.quartic(a, Interpolator.linear(a, b, constraints.c1), Interpolator.linear(a, b, constraints.c2),
-						Interpolator.linear(a, b, constraints.c3), b, value);
+				return Interpolator.quartic(a,
+						Interpolator.linear(a, b, constraints.c1),
+						Interpolator.linear(a, b, constraints.c2),
+						Interpolator.linear(a, b, constraints.c3),
+						b,
+						value);
 			case QUINTIC:
-				return Interpolator.quintic(a, Interpolator.linear(a, b, constraints.c1), Interpolator.linear(a, b, constraints.c2),
-						Interpolator.linear(a, b, constraints.c3), Interpolator.linear(a, b, constraints.c4), b, value);
+				return Interpolator.quintic(a,
+						Interpolator.linear(a, b, constraints.c1),
+						Interpolator.linear(a, b, constraints.c2),
+						Interpolator.linear(a, b, constraints.c3),
+						Interpolator.linear(a, b, constraints.c4),
+						b,
+						value);
 			case BEZIER:
-				float cubicSolution = Interpolator.solveCubic(3f * (constraints.c1 - constraints.c3) + 1f,
-						3f * (constraints.c3 - 2f * constraints.c1), 3f * constraints.c1, -value);
-				if(cubicSolution == -1) //TODO (check if actually happen)
+				float cubicSolution = Interpolator.solveCubic(
+						3f * (constraints.c1 - constraints.c3) + 1f,
+						3f * (constraints.c3 - 2f * constraints.c1),
+						3f * constraints.c1,
+						-value);
+				if(cubicSolution == -1) // TODO (check if actually happen)
 					cubicSolution = lastCubicSolution;
 				else
 					lastCubicSolution = cubicSolution;
-				return Interpolator.linear(a, b, Interpolator.bezier(cubicSolution, 0f, constraints.c2, constraints.c4, 1f));
+				return Interpolator.linear(a,
+						b,
+						Interpolator.bezier(cubicSolution, 0f, constraints.c2, constraints.c4, 1f));
 			default:
 				return Interpolator.linear(a, b, value);
 		}
@@ -110,15 +130,12 @@ public class Curve {
 		this.type = type;
 	}
 
-
 	/**
 	 * Represents a curve type in a Spriter SCML file.
 	 *
 	 * @author Alexander Winter
 	 */
-	public enum CurveType {
-		INSTANT, LINEAR, QUADRATIC, CUBIC, QUARTIC, QUINTIC, BEZIER
-	}
+	public enum CurveType { INSTANT, LINEAR, QUADRATIC, CUBIC, QUARTIC, QUINTIC, BEZIER }
 
 	/**
 	 * Represents constraints for a curve. Constraints are important for curves which have a order

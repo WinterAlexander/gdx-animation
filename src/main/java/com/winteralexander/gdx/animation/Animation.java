@@ -19,14 +19,14 @@ import static java.lang.Math.min;
  * @author Alexander Winter
  */
 public class Animation {
-	private static final Comparator<Sprite> SPRITE_COMPARATOR =
-			Comparator.comparing(Sprite::getZIndex);
+	private static final Comparator<Sprite> SPRITE_COMPARATOR = Comparator.comparing(
+			Sprite::getZIndex);
 
 	private final String name;
 	private final int length; // millis
 	private final Mainline mainline;
 	private final Array<Timeline> timelines;
-	private final Array<AnimatedPart> tweenedObjects; //sprites made on runtime by tweening
+	private final Array<AnimatedPart> tweenedObjects; // sprites made on runtime by tweening
 	// original sprites from animation
 	private final Array<Sprite> sprites;
 	private final ObjectMap<String, Consumer<AnimatedPart>> transformations = new ObjectMap<>();
@@ -43,8 +43,11 @@ public class Animation {
 	private boolean zIndexChanged = false;
 	private boolean inheritParentAlpha = true;
 
-	public Animation(String name, int length, boolean looping, Mainline mainline,
-	                 Array<Timeline> timelines) {
+	public Animation(String name,
+			int length,
+			boolean looping,
+			Mainline mainline,
+			Array<Timeline> timelines) {
 		this.name = name;
 
 		this.length = length;
@@ -59,7 +62,7 @@ public class Animation {
 
 		for(Timeline timeline : timelines) {
 			if(timeline.getKeys().size > 0
-			&& timeline.getKeys().get(0).getObject() instanceof Sprite) {
+					&& timeline.getKeys().get(0).getObject() instanceof Sprite) {
 				Sprite sprite = new Sprite();
 				tweenedObjects.set(timeline.getId(), sprite);
 				sprites.add(sprite);
@@ -112,11 +115,11 @@ public class Animation {
 	}
 
 	protected void update(MainlineKey currentKey, ObjectRef ref, int time) {
-		//Get the timelines, the ref's pointing to
+		// Get the timelines, the ref's pointing to
 		Timeline timeline = timelines.get(ref.timeline);
 		AnimatedPart tweened = tweenedObjects.get(ref.timeline);
 
-		TimelineKey key = timeline.getKeys().get(ref.key); //get the last previous key
+		TimelineKey key = timeline.getKeys().get(ref.key); // get the last previous key
 
 		TimelineKey nextKey;
 		int timeOfNext;
@@ -125,10 +128,9 @@ public class Animation {
 
 		if(ref.key + 1 == timeline.getKeys().size) {
 			if(!looping) {
-				//no need to tween, stay freezed at first sprite
+				// no need to tween, stay freezed at first sprite
 
-				if(tweened instanceof Sprite
-						&& key.getObject() instanceof Sprite
+				if(tweened instanceof Sprite && key.getObject() instanceof Sprite
 						&& ((Sprite)tweened).getZIndex() != ((Sprite)key.getObject()).getZIndex())
 					zIndexChanged = true;
 
@@ -142,38 +144,43 @@ public class Animation {
 				if(transform != null)
 					transform.accept(tweened);
 
-				AnimatedPart parent = ref.parent != null ?
-						tweenedObjects.get(ref.parent.timeline) : root;
+				AnimatedPart parent = ref.parent != null
+						? tweenedObjects.get(ref.parent.timeline)
+						: root;
 				tweened.unmap(parent, inheritParentAlpha);
 				return;
 			}
 
 			nextKey = timeline.getKeys().get(0);
-			timeOfNext = nextKey.getTime() + length; //wrap around
+			timeOfNext = nextKey.getTime() + length; // wrap around
 		} else {
 			nextKey = timeline.getKeys().get(ref.key + 1);
 			timeOfNext = nextKey.getTime();
 		}
 
-
 		float timeDiff = timeOfNext - key.getTime();
-		float timeRatio = currentKey.curve.interpolate(0f, 1f,
+		float timeRatio = currentKey.curve.interpolate(
+				0f,
+				1f,
 				(min(time, timeOfNext) - key.getTime()) / timeDiff);
 
-		//Tween object
+		// Tween object
 		AnimatedPart obj1 = key.getObject();
 		AnimatedPart obj2 = nextKey.getObject();
 
 		Curve curve = key.getCurve();
 
-		tweened.setAngle(curve.interpolateAngle(obj1.getAngle(), obj2.getAngle(), timeRatio,
+		tweened.setAngle(curve.interpolateAngle(obj1.getAngle(),
+				obj2.getAngle(),
+				timeRatio,
 				key.getSpin()));
 
-		curve.interpolateVector(obj1.getPosition(), obj2.getPosition(), timeRatio,
+		curve.interpolateVector(obj1.getPosition(),
+				obj2.getPosition(),
+				timeRatio,
 				tweened.getPosition());
 		curve.interpolateVector(obj1.getScale(), obj2.getScale(), timeRatio, tweened.getScale());
-		tweened.setAlpha(curve.interpolate(obj1.getAlpha(),
-				obj2.getAlpha(), timeRatio));
+		tweened.setAlpha(curve.interpolate(obj1.getAlpha(), obj2.getAlpha(), timeRatio));
 
 		if(tweened instanceof Sprite) {
 			((Sprite)tweened).setDrawable(((Sprite)obj1).getDrawable());
@@ -189,7 +196,8 @@ public class Animation {
 		if(transform != null)
 			transform.accept(tweened);
 
-		tweened.unmap(ref.parent != null ? tweenedObjects.get(ref.parent.timeline) : root, inheritParentAlpha);
+		tweened.unmap(ref.parent != null ? tweenedObjects.get(ref.parent.timeline) : root,
+				inheritParentAlpha);
 		partsByName.put(timeline.getName(), tweened);
 	}
 

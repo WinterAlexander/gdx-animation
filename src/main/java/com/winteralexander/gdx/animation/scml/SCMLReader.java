@@ -87,7 +87,9 @@ public class SCMLReader {
 
 				TextureRegion region = atlas.findRegion(name);
 
-				asset = new TextureSpriteDrawable(region, file.getFloat("pivot_x", 0f),
+				asset = new TextureSpriteDrawable(
+						region,
+						file.getFloat("pivot_x", 0f),
 						file.getFloat("pivot_y", 1f));
 
 				currentProject.putAsset(folder.getInt("id"), file.getInt("id"), asset);
@@ -128,12 +130,15 @@ public class SCMLReader {
 
 			loadTimelines(mainlineKeys, xmlTimelines, mainline, timelines);
 
-			//in spriter, you can place a key both at 0 and at the length for a total possible
-			// keys of length + 1,
-			//to handle this, we assume the actual length is +1 the one displayed in spriter
-			Animation animation = new Animation(xmlElement.get("name"),
-					xmlElement.getInt("length") + 1, xmlElement.getBoolean("looping", true),
-					mainline, timelines);
+			// in spriter, you can place a key both at 0 and at the length for a total possible
+			//  keys of length + 1,
+			// to handle this, we assume the actual length is +1 the one displayed in spriter
+			Animation animation = new Animation(
+					xmlElement.get("name"),
+					xmlElement.getInt("length") + 1,
+					xmlElement.getBoolean("looping", true),
+					mainline,
+					timelines);
 
 			entity.getAnimations().add(animation);
 		}
@@ -147,8 +152,10 @@ public class SCMLReader {
 	 * @param xmlMainlineKeys a list of mainline keys
 	 * @param mainline the mainline
 	 */
-	protected void loadTimelines(Array<Element> xmlMainlineKeys, Array<Element> xmlTimelines,
-	                             Mainline mainline, Array<Timeline> timelines) {
+	protected void loadTimelines(Array<Element> xmlMainlineKeys,
+			Array<Element> xmlTimelines,
+			Mainline mainline,
+			Array<Timeline> timelines) {
 		zIndexTmpMap.clear();
 
 		for(Element xmlElement : xmlMainlineKeys) {
@@ -156,10 +163,12 @@ public class SCMLReader {
 			Array<Element> xmlBoneRefs = xmlElement.getChildrenByName("bone_ref");
 
 			Curve curve = new Curve(
-					Curve.CurveType.valueOf(xmlElement.get("curve_type", "linear")
-							.toUpperCase(Locale.ENGLISH)));
-			curve.constraints.set(xmlElement.getFloat("c1", 0f), xmlElement.getFloat("c2", 0f),
-					xmlElement.getFloat("c3", 0f), xmlElement.getFloat("c4", 0f));
+					Curve.CurveType.valueOf(
+							xmlElement.get("curve_type", "linear").toUpperCase(Locale.ENGLISH)));
+			curve.constraints.set(xmlElement.getFloat("c1", 0f),
+					xmlElement.getFloat("c2", 0f),
+					xmlElement.getFloat("c3", 0f),
+					xmlElement.getFloat("c4", 0f));
 
 			Array<ObjectRef> objectRefs = new Array<>(xmlBoneRefs.size + xmlObjectRefs.size);
 
@@ -167,8 +176,9 @@ public class SCMLReader {
 				int parentId = xmlBoneRef.getInt("parent", -1);
 				ObjectRef parent = parentId != -1 ? objectRefs.get(parentId) : null;
 
-				objectRefs.add(new ObjectRef(xmlBoneRef.getInt("timeline"), xmlBoneRef.getInt("key"
-				), parent));
+				objectRefs.add(new ObjectRef(xmlBoneRef.getInt("timeline"),
+						xmlBoneRef.getInt("key"),
+						parent));
 			}
 
 			for(Element xmlObjectRef : xmlObjectRefs) {
@@ -184,17 +194,17 @@ public class SCMLReader {
 				zIndexTmpMap.put(ref, xmlObjectRef.getInt("z_index", 0));
 			}
 
-
-			mainline.getKeys().add(new MainlineKey(xmlElement.getInt("time", 0), curve,
-					objectRefs));
+			mainline.getKeys()
+					.add(new MainlineKey(xmlElement.getInt("time", 0), curve, objectRefs));
 		}
 
 		for(Element xmlElement : xmlTimelines) {
 			int id = xmlElement.getInt("id");
 			String name = xmlElement.get("name");
 
-			Array<TimelineKey> timelineKeys = loadTimelineKeys(id, xmlElement.getChildrenByName(
-					"key"));
+			Array<TimelineKey> timelineKeys = loadTimelineKeys(
+					id,
+					xmlElement.getChildrenByName("key"));
 
 			timelines.add(new Timeline(id, name, timelineKeys));
 		}
@@ -212,19 +222,23 @@ public class SCMLReader {
 
 		for(Element xmlKey : keys) {
 			Curve curve = new Curve(
-					Curve.CurveType.valueOf(xmlKey.get("curve_type", "linear")
-							.toUpperCase(Locale.ENGLISH)));
-			curve.constraints.set(xmlKey.getFloat("c1", 0f), xmlKey.getFloat("c2", 0f),
-					xmlKey.getFloat("c3", 0f), xmlKey.getFloat("c4", 0f));
+					Curve.CurveType.valueOf(
+							xmlKey.get("curve_type", "linear").toUpperCase(Locale.ENGLISH)));
+			curve.constraints.set(xmlKey.getFloat("c1", 0f),
+					xmlKey.getFloat("c2", 0f),
+					xmlKey.getFloat("c3", 0f),
+					xmlKey.getFloat("c4", 0f));
 
 			int keyId = xmlKey.getInt("id", -1);
 
 			if(keyId == -1)
 				throw new RuntimeException("Timeline key has no id");
 
-			TimelineKey key = new TimelineKey(xmlKey.getInt("time", 0), xmlKey.getInt("spin", 1),
+			TimelineKey key = new TimelineKey(
+					xmlKey.getInt("time", 0),
+					xmlKey.getInt("spin", 1),
 					curve);
-			Element obj = xmlKey.getChild(0); //each key tag contains a single object or bone tag
+			Element obj = xmlKey.getChild(0); // each key tag contains a single object or bone tag
 			String type = obj.getName();
 
 			Vector2 position = new Vector2(obj.getFloat("x", 0f), obj.getFloat("y", 0f));
@@ -234,14 +248,14 @@ public class SCMLReader {
 			float alpha = obj.getFloat("a", 1f);
 
 			if(type.equalsIgnoreCase("object") || type.equalsIgnoreCase("sprite")) {
-				TextureSpriteDrawable asset = currentProject.getAsset(obj.getInt("folder"),
-						obj.getInt("file")); //corresponding sprite
+				TextureSpriteDrawable asset = currentProject.getAsset(
+						obj.getInt("folder"),
+						obj.getInt("file")); // corresponding sprite
 
 				int zIndex = zIndexTmpMap.get(new ObjectRef(timelineId, keyId, null), 0);
 				key.setObject(new Sprite(asset, position, scale, angle, alpha, zIndex));
 			} else if(type.equalsIgnoreCase("bone"))
 				key.setObject(new AnimatedPart(position, scale, angle, alpha));
-
 
 			timelineKeys.add(key);
 		}
@@ -257,4 +271,3 @@ public class SCMLReader {
 		this.atlas = atlas;
 	}
 }
-

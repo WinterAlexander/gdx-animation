@@ -30,16 +30,20 @@ public class SCMLLoader extends SynchronousAssetLoader<SCMLProject, SCMLProjectP
 	}
 
 	@Override
-	public SCMLProject load(AssetManager assetManager, String fileName, FileHandle file,
-	                        SCMLProjectParameters params) {
+	public SCMLProject load(AssetManager assetManager,
+			String fileName,
+			FileHandle file,
+			SCMLProjectParameters params) {
 		reader.setAtlas(assetManager.get(params.textureAtlasName));
 		return reader.load(file.read());
 	}
 
 	@Override
-	public Array<AssetDescriptor> getDependencies(String fileName, FileHandle file,
-	                                              SCMLProjectParameters params) {
-		AssetDescriptor<TextureAtlas> descriptor = new AssetDescriptor<>(params.textureAtlasName,
+	public Array<AssetDescriptor> getDependencies(String fileName,
+			FileHandle file,
+			SCMLProjectParameters params) {
+		AssetDescriptor<TextureAtlas> descriptor = new AssetDescriptor<>(
+				params.textureAtlasName,
 				TextureAtlas.class);
 		Array<AssetDescriptor> array = new Array<>();
 		array.add(descriptor);

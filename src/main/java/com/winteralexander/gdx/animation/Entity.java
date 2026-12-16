@@ -86,7 +86,8 @@ public class Entity {
 
 							if(!(sprite.getDrawable() instanceof TintedSpriteDrawable))
 								sprite.setDrawable(new TintedSpriteDrawable(
-										((Sprite)key.getObject()).getDrawable(), color));
+										((Sprite)key.getObject()).getDrawable(),
+										color));
 							else
 								((TintedSpriteDrawable)sprite.getDrawable()).setColor(color);
 						}

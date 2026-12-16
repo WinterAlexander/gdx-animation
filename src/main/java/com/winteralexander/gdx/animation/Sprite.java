@@ -28,11 +28,11 @@ public class Sprite extends AnimatedPart {
 	}
 
 	public Sprite(SpriteDrawable drawable,
-	              Vector2 position,
-	              Vector2 scale,
-	              float angle,
-	              float alpha,
-	              int zIndex) {
+			Vector2 position,
+			Vector2 scale,
+			float angle,
+			float alpha,
+			int zIndex) {
 		super(position, scale, angle, alpha);
 
 		this.drawable = drawable;
