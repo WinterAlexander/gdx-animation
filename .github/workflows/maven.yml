@@ -24,7 +24,7 @@ jobs:
       - name: Download winterfmt
         run: |
           curl -fsSL -o winterfmt.tar.gz \
-            https://github.com/WinterAlexander/winterfmt/releases/download/v23.1.7-0.3.0/winterfmt-clang-format-linux-x86_64.tar.gz
+            https://github.com/WinterAlexander/winterfmt/releases/download/v23.1.7-0.4.0/winterfmt-clang-format-linux-x86_64.tar.gz
           mkdir winterfmt
           tar -xzf winterfmt.tar.gz -C winterfmt --strip-components=1
       - name: Check format
