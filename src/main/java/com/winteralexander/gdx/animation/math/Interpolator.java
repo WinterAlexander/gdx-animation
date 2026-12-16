@@ -1,6 +1,5 @@
 package com.winteralexander.gdx.animation.math;
 
-
 import com.badlogic.gdx.math.MathUtils;
 
 import static com.badlogic.gdx.math.MathUtils.cos;
@@ -49,8 +48,13 @@ public class Interpolator {
 		return linear(quartic(a, b, c, d, e, t), quartic(b, c, d, e, f, t), t);
 	}
 
-	public static float quinticAngle(float a, float b, float c, float d, float e, float f,
-	                                 float t) {
+	public static float quinticAngle(float a,
+			float b,
+			float c,
+			float d,
+			float e,
+			float f,
+			float t) {
 		return linearAngle(quarticAngle(a, b, c, d, e, t), quarticAngle(b, c, d, e, f, t), t);
 	}
 
@@ -59,10 +63,9 @@ public class Interpolator {
 		float temp1 = t * t;
 		float temp2 = t * t;
 
-		return (-temp * t + 3 * temp - 3 * t + 1) * x1 + (3 * t * temp1 - 6 * temp1 + 3 * t) * x2 +
-				(-3 * temp2 * t + 3 * temp2) * x3 + t * t * t * x4;
+		return (-temp * t + 3 * temp - 3 * t + 1) * x1 + (3 * t * temp1 - 6 * temp1 + 3 * t) * x2
+				+ (-3 * temp2 * t + 3 * temp2) * x3 + t * t * t * x4;
 	}
-
 
 	/**
 	 * Solves the equation a*x^3 + b*x^2 + c*x +d = 0.
@@ -129,7 +132,7 @@ public class Interpolator {
 				return result;
 		}
 
-		//DEBUG
+		// DEBUG
 		System.out.println("WARNING: No cubic solution found for " + a + ", " + b + ", " + c + ", "
 				+ d);
 		return -1;

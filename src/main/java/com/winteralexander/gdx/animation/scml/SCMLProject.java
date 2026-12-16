@@ -1,6 +1,5 @@
 package com.winteralexander.gdx.animation.scml;
 
-
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.IntMap;
 import com.winteralexander.gdx.animation.Entity;

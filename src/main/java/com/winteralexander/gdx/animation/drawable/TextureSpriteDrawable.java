@@ -16,7 +16,10 @@ public class TextureSpriteDrawable implements SpriteDrawable {
 	protected final float width, height;
 
 	public TextureSpriteDrawable(TextureRegion region, float pivotX, float pivotY) {
-		this(region, pivotX, pivotY, region != null ? region.getRegionWidth() : 0f,
+		this(region,
+				pivotX,
+				pivotY,
+				region != null ? region.getRegionWidth() : 0f,
 				region != null ? region.getRegionHeight() : 0f);
 	}
 
@@ -29,8 +32,11 @@ public class TextureSpriteDrawable implements SpriteDrawable {
 	 * @param width width of the asset
 	 * @param height height of the asset
 	 */
-	public TextureSpriteDrawable(TextureRegion region, float pivotX, float pivotY, float width,
-	                             float height) {
+	public TextureSpriteDrawable(TextureRegion region,
+			float pivotX,
+			float pivotY,
+			float width,
+			float height) {
 		this.region = region;
 		this.pivotX = pivotX;
 		this.pivotY = pivotY;
@@ -52,8 +58,15 @@ public class TextureSpriteDrawable implements SpriteDrawable {
 		tmp.a *= sprite.getAlpha();
 		batch.setColor(tmp);
 
-		batch.draw(region, sprite.getPosition().x - originX, sprite.getPosition().y - originY,
-				originX, originY, width, height, sprite.getScale().x, sprite.getScale().y,
+		batch.draw(region,
+				sprite.getPosition().x - originX,
+				sprite.getPosition().y - originY,
+				originX,
+				originY,
+				width,
+				height,
+				sprite.getScale().x,
+				sprite.getScale().y,
 				sprite.getAngle());
 
 		batch.setPackedColor(prevColor);

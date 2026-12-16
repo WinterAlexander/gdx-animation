@@ -15,3 +15,20 @@ jobs:
           distribution: 'temurin'
       - name: Build with Maven
         run: mvn --batch-mode --update-snapshots package
+
+  check-format:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download winterfmt
+        run: |
+          curl -fsSL -o winterfmt.tar.gz \
+            https://github.com/WinterAlexander/winterfmt/releases/download/v23.1.7-0.2.0/winterfmt-clang-format-linux-x86_64.tar.gz
+          mkdir winterfmt
+          tar -xzf winterfmt.tar.gz -C winterfmt --strip-components=1
+      - name: Check format
+        run: |
+          winterfmt/clang-format --version
+          git ls-files -z '*.java' |
+            xargs -0 winterfmt/clang-format -n -Werror
